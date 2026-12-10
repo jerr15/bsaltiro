@@ -1,0 +1,15 @@
+{
+  "version": "4.3",
+  "titulo": "¡Nueva versión disponible!",
+  "mensaje": "BsAlTiro v4.3 ya está disponible con mejoras importantes.",
+  "novedades": [
+    "✅ USDT real de Binance P2P",
+    "✅ Real Brasileño (BRL) agregado",
+    "✅ Botón Guardar Cambios para temas",
+    "✅ Peso Colombiano y Real corregidos",
+    "✅ Descarga directa desde Google Drive"
+  ],
+  "boton": "Actualizar ahora",
+  "link": "https://drive.google.com/drive/folders/1MxyZoLJT7ZxyjZvhVtc8T4-EPQSkVMYJ?usp=drive_link",
+  "urgente": false
+}

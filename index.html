@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BsAlTiro - Tasas BCV y Calculadora | Venezuela</title>
+<meta name="description" content="Calculadora de divisas para Venezuela: Dólar BCV, Euro, USDT Binance, Peso Colombiano y Real Brasileño en tiempo real. Gratis.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230369a1'/%3E%3Ctext x='50' y='65' text-anchor='middle' font-family='sans-serif' font-size='40' font-weight='bold' fill='white'%3E%24%3C/text%3E%3C/svg%3E">
+<script>
+/* Móvil o APK (pantalla angosta) entra directo a la app */
+if (window.innerWidth < 1100) { window.location.replace('app.html'); }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body {
+    font-family:'Inter',sans-serif; height:100vh; overflow:hidden; color:#f8fafc;
+    background:#060a12;
+    background-image:
+        radial-gradient(900px 500px at 10% -10%, rgba(34,211,238,0.10), transparent 60%),
+        radial-gradient(900px 600px at 96% 112%, rgba(74,222,128,0.08), transparent 60%);
+    display:flex; flex-direction:column;
+}
+/* Barra superior compacta */
+.topbar { flex:0 0 auto; height:58px; display:flex; align-items:center; justify-content:space-between; padding:0 26px; border-bottom:1px solid rgba(30,41,59,0.6); }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-dot { width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,#0369a1,#0c4a6e); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:17px; color:#22d3ee; box-shadow:0 4px 14px rgba(34,211,238,0.35); }
+.brand-name { font-size:19px; font-weight:900; letter-spacing:-0.03em; line-height:1; }
+.brand-name .g { background:linear-gradient(90deg,#22d3ee,#4ade80); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.brand-sub { font-size:9px; color:#94a3b8; letter-spacing:0.1em; text-transform:uppercase; font-weight:600; margin-top:2px; }
+.dl-btn { display:flex; align-items:center; gap:8px; background:linear-gradient(135deg,#10b981,#059669); color:#fff; text-decoration:none; font-weight:700; font-size:13px; padding:9px 16px; border-radius:11px; box-shadow:0 4px 14px rgba(16,185,129,0.35); transition:transform .15s; }
+.dl-btn:active { transform:scale(0.96); }
+/* Cuerpo: 3 columnas que llenan el alto restante, SIN scroll */
+.layout { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:300px 448px 300px; gap:22px; justify-content:center; align-items:stretch; padding:14px 22px; }
+.ad-col { display:flex; flex-direction:column; gap:14px; min-height:0; }
+.ad-card { flex:1 1 0; min-height:0; display:flex; flex-direction:column; background:rgba(15,23,42,0.7); border:1px solid rgba(30,41,59,0.9); border-radius:16px; padding:8px; backdrop-filter:blur(8px); box-shadow:0 10px 30px rgba(0,0,0,0.35); }
+.ad-label { font-size:8px; letter-spacing:0.24em; color:#64748b; font-weight:700; text-transform:uppercase; text-align:center; padding:2px 0 6px; }
+.ad-card iframe { flex:1 1 auto; width:100%; min-height:0; border:0; border-radius:10px; display:block; background:#0f172a; }
+/* Teléfono central */
+.phone-wrap { min-height:0; display:flex; }
+.phone { width:448px; height:100%; border-radius:32px; border:1px solid rgba(34,211,238,0.35); overflow:hidden; background:#080c14; box-shadow:0 0 0 5px rgba(15,23,42,0.9), 0 0 40px rgba(34,211,238,0.16), 0 24px 50px rgba(0,0,0,0.55); }
+.phone iframe { width:100%; height:100%; border:0; display:block; }
+/* Barra inferior fina */
+.bottombar { flex:0 0 auto; height:32px; display:flex; align-items:center; justify-content:center; gap:6px; font-size:11px; color:#64748b; border-top:1px solid rgba(30,41,59,0.6); }
+.bottombar a { color:#22d3ee; font-weight:700; text-decoration:none; }
+.bottombar a:hover { text-decoration:underline; }
+@media (max-width:1099px){ .layout{ grid-template-columns:1fr; } .ad-col{ display:none; } .phone{ width:min(448px,100%); margin:0 auto; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">
+        <div class="brand-dot">$</div>
+        <div>
+            <div class="brand-name"><span class="g">Bs</span>AlTiro</div>
+            <div class="brand-sub">Tasas BCV en tiempo real</div>
+        </div>
+    </div>
+    <a class="dl-btn" href="https://drive.google.com/drive/folders/1MxyZoLJT7ZxyjZvhVtc8T4-EPQSkVMYJ?usp=drive_link" target="_blank">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        Descargar APK
+    </a>
+</div>
+
+<div class="layout">
+    <!-- LADO IZQUIERDO: 2 anuncios -->
+    <div class="ad-col">
+        <div class="ad-card"><div class="ad-label">Publicidad</div><iframe src="ad-native.html" title="Publicidad izquierda 1" scrolling="no"></iframe></div>
+        <div class="ad-card"><div class="ad-label">Publicidad</div><iframe src="ad-native.html" title="Publicidad izquierda 2" scrolling="no"></iframe></div>
+    </div>
+
+    <!-- CENTRO: la app -->
+    <div class="phone-wrap">
+        <div class="phone"><iframe src="app.html" title="BsAlTiro App"></iframe></div>
+    </div>
+
+    <!-- LADO DERECHO: 2 anuncios -->
+    <div class="ad-col">
+        <div class="ad-card"><div class="ad-label">Publicidad</div><iframe src="ad-native.html" title="Publicidad derecha 1" scrolling="no"></iframe></div>
+        <div class="ad-card"><div class="ad-label">Publicidad</div><iframe src="ad-native.html" title="Publicidad derecha 2" scrolling="no"></iframe></div>
+    </div>
+</div>
+
+<div class="bottombar">
+    BsAlTiro © 2026 · Hecho en Venezuela 🇻🇪 ·
+    <a href="https://drive.google.com/drive/folders/1MxyZoLJT7ZxyjZvhVtc8T4-EPQSkVMYJ?usp=drive_link" target="_blank">Descarga el APK gratis aquí →</a>
+</div>
+
+</body>
+</html>
