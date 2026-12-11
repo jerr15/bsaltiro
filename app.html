@@ -8,34 +8,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-    (function() {
-        function getCookie(name) { var v = document.cookie.match('(^|;) ?' + name + '=([^;]*)(;|$)'); return v ? v[2] : null; }
-        try {
-            var savedTheme = getCookie('bsAlTiro_theme') || localStorage.getItem('bsAlTiro_theme') || 'oceano';
-            var savedMode = getCookie('bsAlTiro_mode') || localStorage.getItem('bsAlTiro_mode') || 'oscuro';
-            var themes = {
-                oceano: { primary: '#22d3ee', primaryDark: '#083344', primaryLight: '#67e8f9', primaryRgb: '34, 211, 238', accent: '#06b6d4', gradient1: '#22d3ee', gradient2: '#4ade80', brandBg1: '#0369a1', brandBg2: '#0c4a6e' },
-                galaxia: { primary: '#a855f7', primaryDark: '#3b0764', primaryLight: '#d8b4fe', primaryRgb: '168, 85, 247', accent: '#9333ea', gradient1: '#a855f7', gradient2: '#ec4899', brandBg1: '#581c87', brandBg2: '#2e1065' },
-                esmeralda: { primary: '#10b981', primaryDark: '#064e3b', primaryLight: '#6ee7b7', primaryRgb: '16, 185, 129', accent: '#059669', gradient1: '#10b981', gradient2: '#fbbf24', brandBg1: '#047857', brandBg2: '#064e3b' }
-            };
-            var theme = themes[savedTheme] || themes.oceano;
-            var root = document.documentElement;
-            root.style.setProperty('--primary', theme.primary, 'important');
-            root.style.setProperty('--primary-dark', theme.primaryDark, 'important');
-            root.style.setProperty('--primary-light', theme.primaryLight, 'important');
-            root.style.setProperty('--primary-rgb', theme.primaryRgb, 'important');
-            root.style.setProperty('--accent', theme.accent, 'important');
-            root.style.setProperty('--gradient-1', theme.gradient1, 'important');
-            root.style.setProperty('--gradient-2', theme.gradient2, 'important');
-            root.style.setProperty('--brand-bg-1', theme.brandBg1, 'important');
-            root.style.setProperty('--brand-bg-2', theme.brandBg2, 'important');
-            if (savedMode === 'claro') { root.classList.add('mode-light'); }
-        } catch(e) {}
-    })();
-    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        /* ESTILOS BASE */
         * { box-sizing: border-box; margin: 0; padding: 0; }
         :root {
             --primary: #22d3ee; --primary-dark: #083344; --primary-light: #67e8f9;
@@ -51,23 +26,22 @@
             --bg-body: #f1f5f9 !important; --bg-card: rgba(255, 255, 255, 0.85) !important;
             --bg-card-solid: #ffffff !important; --bg-input: rgba(241, 245, 249, 0.95) !important;
             --border-card: rgba(203, 213, 225, 0.9) !important;
-            --text-main: #0f172a !important; --text-muted: #64748b !important; --text-dark: #0f172a !important;
+            --text-main: #0f172a !important; --text-muted: #64748b !important;
         }
         html.mode-light body { background-color: #f1f5f9 !important; color: #0f172a !important; }
         html.mode-light .glass-card { background: rgba(255, 255, 255, 0.9) !important; border-color: rgba(203, 213, 225, 0.9) !important; }
         html.mode-light .bg-slate-900 { background-color: rgba(241, 245, 249, 0.95) !important; }
         html.mode-light .bg-slate-950 { background-color: #ffffff !important; }
-        html.mode-light .bg-slate-800 { background-color: rgba(226, 232, 240, 0.95) !important; }
         html.mode-light .text-white, html.mode-light .text-slate-200, html.mode-light .text-slate-300 { color: #0f172a !important; }
         html.mode-light .text-slate-400, html.mode-light .text-slate-500 { color: #64748b !important; }
-        html.mode-light .border-slate-800 { border-color: rgba(203, 213, 225, 0.9) !important; }
+        
         body { font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-main); user-select: none; -webkit-tap-highlight-color: transparent; min-height: 100vh; display: flex; flex-direction: column; max-width: 28rem; margin: 0 auto; overflow-x: hidden; }
         .min-h-screen { min-height: 100vh; }
-        .flex { display: flex; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .justify-between { justify-content: space-between; } .grid { display: grid; } .grid-cols-6 { grid-template-columns: repeat(6, 1fr); } .grid-cols-2 { grid-template-columns: repeat(2, 1fr); } .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .flex { display: flex; } .flex-col { flex-direction: column; } .items-center { align-items: center; } .justify-between { justify-content: space-between; }
+        .grid { display: grid; } .grid-cols-6 { grid-template-columns: repeat(6, 1fr); } .grid-cols-2 { grid-template-columns: repeat(2, 1fr); } .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
         .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .space-y-2 > * + * { margin-top: 0.5rem; } .space-y-3 > * + * { margin-top: 0.75rem; } .space-y-4 > * + * { margin-top: 1rem; }
-        .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; }
-        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; } .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
         .w-full { width: 100%; } .w-2\.5 { width: 0.625rem; } .w-4 { width: 1rem; } .w-5 { width: 1.25rem; } .w-6 { width: 1.5rem; }
         .h-2\.5 { height: 0.625rem; } .h-4 { height: 1rem; } .h-5 { height: 1.25rem; } .h-6 { height: 1.5rem; }
         .max-w-\[140px\] { max-width: 140px; } .max-w-\[120px\] { max-width: 120px; } .max-w-\[28rem\] { max-width: 28rem; } .max-h-\[300px\] { max-height: 300px; }
@@ -237,26 +211,35 @@
     </style>
 </head>
 <body>
+    <!-- BLOQUEADOR DE ANUNCIOS MOLESTOS (POPUPS Y NOTIFICACIONES) -->
     <script>
     (function() {
-        function blockAdsterraPopups() {
-            if (document.getElementById('adsterra-blocker-style')) return;
-            var style = document.createElement('style');
-            style.id = 'adsterra-blocker-style';
-            style.textContent = '[class*="social-bar"],[class*="socialbar"],[class*="scl-"],[id*="social-bar"],[id*="socialbar"],[id*="scl-"],[class*="notification"],[id*="notification"],[style*="z-index: 2147483647"],[style*="z-index:2147483647"],[style*="z-index: 999999"],[style*="z-index:999999"],[style*="z-index: 2147483646"],[style*="z-index:2147483646"]{display:none!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important;width:0!important;height:0!important;overflow:hidden!important;position:absolute!important;top:-9999px!important;left:-9999px!important}a[href*="adsterra"],a[href*="bauval"],a[href*="cpmstar"],[class*="ad-icon"],[id*="ad-icon"]{display:none!important}';
-            document.head.appendChild(style);
-        }
-        blockAdsterraPopups();
-        setInterval(blockAdsterraPopups, 500);
-        if (window.MutationObserver) {
-            new MutationObserver(function(muts) { for (var i=0;i<muts.length;i++){ if(muts[i].addedNodes.length>0){blockAdsterraPopups();break;} } }).observe(document.body || document.documentElement, { childList: true, subtree: true });
-        }
+        // 1. Inyectar CSS para ocultar elementos molestos
+        var style = document.createElement('style');
+        style.id = 'adsterra-blocker-style';
+        style.textContent = '[class*="social-bar"],[class*="socialbar"],[class*="scl-"],[id*="social-bar"],[id*="socialbar"],[id*="scl-"],[class*="notification"],[id*="notification"],[style*="z-index: 2147483647"],[style*="z-index:2147483647"],[style*="z-index: 999999"],[style*="z-index:999999"],[style*="z-index: 2147483646"],[style*="z-index:2147483646"]{display:none!important;visibility:hidden!important;pointer-events:none!important;opacity:0!important;width:0!important;height:0!important;overflow:hidden!important;position:absolute!important;top:-9999px!important;left:-9999px!important}a[href*="adsterra"],a[href*="bauval"],a[href*="cpmstar"],[class*="ad-icon"],[id*="ad-icon"]{display:none!important}';
+        document.head.appendChild(style);
+
+        // 2. Bloquear window.open hacia dominios de publicidad
         var originalOpen = window.open;
         window.open = function(url) {
-            if (url && (url.indexOf('bauval') !== -1 || url.indexOf('adsterra') !== -1 || url.indexOf('cpmstar') !== -1)) return null;
+            if (url && (url.indexOf('bauval') !== -1 || url.indexOf('adsterra') !== -1 || url.indexOf('cpmstar') !== -1)) {
+                console.log('Popup bloqueado: ' + url);
+                return null;
+            }
             return originalOpen.apply(window, arguments);
         };
-        if ('Notification' in window) { Notification.requestPermission = function() { return Promise.resolve('denied'); }; }
+
+        // 3. Bloquear permisos de notificaciones
+        if ('Notification' in window) {
+            Notification.requestPermission = function() { return Promise.resolve('denied'); };
+        }
+
+        // 4. Observador para bloquear elementos que se inyectan tarde
+        setInterval(function() {
+            var elements = document.querySelectorAll('[class*="social-bar"], [class*="push-notification"], [id*="adsterra-popup"]');
+            elements.forEach(function(el) { el.style.display = 'none'; el.remove(); });
+        }, 1000);
     })();
     </script>
 
@@ -429,6 +412,7 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- ANUNCIO NATIVO (ESTE SÍ SE QUEDA, ES EL QUE PAGA) -->
                         <div class="native-banner-container">
                             <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/7b2ef8c20d060de777cafe996e5eae32"></script>
                             <div id="container-7b2ef8c20d060de777cafe996e5eae32"></div>
@@ -610,6 +594,7 @@
         </main>
     </div>
 
+    <!-- MODALES (Pago Móvil, Editar, Confirmar, Histórico, Actualización) -->
     <div id="pagoMovilModal" class="modal-overlay" onclick="closePagoMovilModal(event)">
         <div class="modal-content" onclick="event.stopPropagation()">
             <div class="modal-header"><div class="modal-title"><span class="text-2xl">☕</span><span class="modal-title-text">Apoya a BsAlTiro</span></div><button class="modal-close" onclick="closePagoMovilModal()">✕</button></div>
@@ -742,6 +727,7 @@
         function toggleDropdown() { var d = document.getElementById('rateDropdown'), a = document.getElementById('mainArrow'); isDropdownOpen = !isDropdownOpen; d.classList.toggle('open', isDropdownOpen); a.classList.toggle('rotated', isDropdownOpen); }
         function closeDropdown() { isDropdownOpen = false; document.getElementById('rateDropdown').classList.remove('open'); document.getElementById('mainArrow').classList.remove('rotated'); }
         function updateMainCard(type, name, sub, sym, amt, unit) { var mi = document.getElementById('mainIcon'); document.getElementById('mainName').innerText = name.toUpperCase(); document.getElementById('mainSubtitle').innerText = sub.toUpperCase(); document.getElementById('mainAmount').innerText = amt; document.getElementById('mainUnit').innerText = unit.toUpperCase(); mi.className = 'rate-main-icon'; var map = { usd:['bg-cyan-950','text-cyan-400','border-cyan-800','$'], eur:['bg-purple-950','text-purple-300','border-purple-800','€'], usdt:['bg-green-950','text-green-300','border-green-800','₮'], cop:['bg-orange-950','text-orange-300','border-orange-800','$'], brl:['bg-orange-950','text-orange-300','border-orange-800','R$'], manual:['bg-amber-950','text-amber-300','border-amber-800','✏️'] }; var m = map[type]||map.usd; mi.classList.add(m[0],m[1],'border',m[2]); mi.innerText = m[3]; }
+        
         function fetchLiveRates() {
             var icon = document.getElementById('refreshIcon');
             var status = document.getElementById('lastUpdated');
@@ -888,7 +874,36 @@
         function closeUpdateModal(ev){ if(ev&&ev.target!==ev.currentTarget)return; document.getElementById('updateModal').classList.remove('active'); }
         function goToUpdate(){ var l=document.getElementById('updateBtn').getAttribute('data-link'); try{if(pendingUpdate)localStorage.setItem('bsAlTiro_dismissedUpdate',pendingUpdate.version);}catch(e){} document.getElementById('updateModal').classList.remove('active'); if(l){ var w=window.open(l,'_blank'); if(!w)window.location.href=l; } }
         function skipUpdate(){ try{if(pendingUpdate)localStorage.setItem('bsAlTiro_dismissedUpdate',pendingUpdate.version);}catch(e){} document.getElementById('updateModal').classList.remove('active'); showToast('Puedes buscar actualizaciones en la pestaña Apoyo'); }
-        window.onload=function(){ try{ loadPurchases(); loadSavedPreferences(); resetInputs(); fetchLiveRates(); updateMainCard('usd','Dólar BCV','Oficial Venezuela','$','0,00','Bs / USD'); document.body.style.paddingBottom='130px'; setTimeout(function(){applyThemeColors(currentTheme);},500); var yt=localStorage.getItem('bsAlTiroInteractiveTourSeen'); if(!yt)setTimeout(startInteractiveTour,800); setTimeout(function(){checkForUpdates(false);},2000); }catch(e){console.error(e);} };
+        
+        // INICIALIZACIÓN Y FORZADO DE CARGA
+        window.onload=function(){ 
+            try{ 
+                loadPurchases(); 
+                loadSavedPreferences(); 
+                resetInputs(); 
+                updateMainCard('usd','Dólar BCV','Oficial Venezuela','$','0,00','Bs / USD'); 
+                document.body.style.paddingBottom='130px'; 
+                setTimeout(function(){applyThemeColors(currentTheme);},500); 
+                var yt=localStorage.getItem('bsAlTiroInteractiveTourSeen'); 
+                if(!yt)setTimeout(startInteractiveTour,800); 
+                
+                // FORZAR CARGA DE TASAS AUTOMÁTICA
+                setTimeout(function(){
+                    if(typeof fetchLiveRates === 'function') {
+                        console.log('Forzando carga de tasas...');
+                        fetchLiveRates();
+                    }
+                }, 1500);
+
+                // FORZAR CHEQUEO DE ACTUALIZACIONES
+                setTimeout(function(){
+                    if(typeof checkForUpdates === 'function') {
+                        checkForUpdates(false);
+                    }
+                }, 3000);
+
+            }catch(e){console.error(e);} 
+        };
         window.onerror=function(m){console.log('Error capturado: '+m);return true;};
     </script>
 </body>
